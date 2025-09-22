@@ -1,0 +1,9 @@
+apiVersion: store/v1alpha1
+kind: StorageProvider
+metadata:
+  labels:
+    app.kubernetes.io/name: store-operator
+    app.kubernetes.io/managed-by: kustomize
+  name: storageprovider-sample
+spec:
+  # TODO(user): Add fields here

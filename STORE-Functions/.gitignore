@@ -1,0 +1,12 @@
+﻿.idea
+.gradle
+build
+/results/
+analysis/results
+analysis/input
+analysis_tools/input
+analysis_tools/results
+evaluation/analysis_tools/input
+evaluation/analysis_tools/results
+/evaluation/IaC/terraform/bucket/.terraform/
+/evaluation/IaC/terraform/table/.terraform/

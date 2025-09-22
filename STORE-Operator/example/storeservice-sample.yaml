@@ -1,0 +1,42 @@
+apiVersion: store/v1alpha1
+kind: StorageProvider
+metadata:
+  name: minio-existing
+  namespace: default
+spec:
+  type: minio
+  provider:
+    endpoint: myminio-hl.minio-tenant.svc.cluster.local:9000
+    accessKey: <<redacted>>
+    secretKey: <<redacted>>
+    useSSL: false
+---
+apiVersion: store/v1alpha1
+kind: StorageProvider
+metadata:
+  name: cassandra-existing
+  namespace: default
+spec:
+  type: cassandra
+  provider:
+    hosts: [development-dc1-service.cass-operator.svc.cluster.local]
+    keyspace: STORE
+    username: <<redacted>>
+    password: <<redacted>>
+    localDatacenter: dc1
+---
+apiVersion: store/v1alpha1
+kind: STOREService
+metadata:
+  name: sample-store
+  namespace: default
+spec:
+  image: store-service:latest
+  port: 8080
+  serviceType: ClusterIP
+  storageProviderRefs:
+    - name: minio-existing
+    - name: cassandra-existing
+  redisSidecar:
+    image: redis:7.2.9
+    persistent: true

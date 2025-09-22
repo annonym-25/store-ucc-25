@@ -1,0 +1,81 @@
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: ClusterRole
+metadata:
+  name: manager-role
+rules:
+- apiGroups:
+  - ""
+  resources:
+  - persistentvolumeclaims
+  - services
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - apps
+  resources:
+  - deployments
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - flows.knative.dev
+  resources:
+  - parallels
+  - sequences
+  verbs:
+  - get
+  - list
+  - watch
+- apiGroups:
+  - serving.knative.dev
+  resources:
+  - services
+  verbs:
+  - get
+  - list
+  - update
+  - watch
+- apiGroups:
+  - store
+  resources:
+  - ksvcwatchers
+  - storageproviders
+  - storeservices
+  verbs:
+  - create
+  - delete
+  - get
+  - list
+  - patch
+  - update
+  - watch
+- apiGroups:
+  - store
+  resources:
+  - ksvcwatchers/finalizers
+  - storageproviders/finalizers
+  - storeservices/finalizers
+  verbs:
+  - update
+- apiGroups:
+  - store
+  resources:
+  - ksvcwatchers/status
+  - storageproviders/status
+  - storeservices/status
+  verbs:
+  - get
+  - patch
+  - update

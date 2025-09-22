@@ -1,0 +1,7 @@
+name: demo
+description: A minimal Java Pulumi program with Gradle builds (Kotlin DSL)
+runtime: java
+config:
+  pulumi:tags:
+    value:
+      pulumi:template: https://github.com/myhau/pulumi-templates/tree/add-template-for-java-gradle-with-kotlin-dsl/java-gradle-kts
